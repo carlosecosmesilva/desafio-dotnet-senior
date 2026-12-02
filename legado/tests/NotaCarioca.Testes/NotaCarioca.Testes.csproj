@@ -11,6 +11,7 @@
     <PackageReference Include="MSTest.TestFramework" Version="3.6.4" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\src\NotaCarioca.Dados\NotaCarioca.Dados.csproj" />
     <ProjectReference Include="..\..\src\NotaCarioca.Dominio\NotaCarioca.Dominio.vbproj" />
     <ProjectReference Include="..\..\src\NotaCarioca.Servicos\NotaCarioca.Servicos.csproj" />
   </ItemGroup>
