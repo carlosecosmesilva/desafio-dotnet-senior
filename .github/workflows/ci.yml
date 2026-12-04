@@ -8,12 +8,49 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+      - name: Iniciar Oracle para testes de integração
+        run: docker compose up -d oracle
       - name: Build (net48 + net8.0)
         run: dotnet build legado/NotaCarioca.sln -c Release
-      - name: Testes unitarios (net8.0)
+      - name: Aguardar inicialização do schema Oracle
+        shell: bash
+        run: |
+          for attempt in {1..180}; do
+            if docker compose logs --no-color oracle 2>&1 | grep -Fq "[init] concluido em"; then
+              echo "Schema Oracle inicializado."
+              exit 0
+            fi
+
+            container_id="$(docker compose ps -q oracle)"
+            if [ -z "$container_id" ]; then
+              echo "Container Oracle não foi iniciado."
+              docker compose ps
+              docker compose logs --no-color oracle
+              exit 1
+            fi
+
+            state="$(docker inspect --format='{{.State.Status}}' "$container_id")"
+            if [ "$state" != "running" ]; then
+              echo "Container Oracle terminou durante a inicialização (estado: $state)."
+              docker compose ps
+              docker compose logs --no-color oracle
+              exit 1
+            fi
+
+            sleep 10
+          done
+
+          echo "Timeout aguardando a inicialização do schema Oracle."
+          docker compose logs --no-color oracle
+          exit 1
+      - name: Testes (net8.0, incluindo integração Oracle)
         run: dotnet test legado/tests/NotaCarioca.Testes -c Release -f net8.0 --no-build
+      - name: Logs do Oracle em caso de falha
+        if: failure()
+        run: docker compose logs --no-color oracle
