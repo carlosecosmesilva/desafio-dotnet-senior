@@ -1,0 +1,16 @@
+  Determinando os projetos a serem restaurados...
+  Todos os projetos estão atualizados para restauração.
+  NotaCarioca.Dominio -> D:\Github\desafio-dotnet-senior\legado\src\NotaCarioca.Dominio\bin\Debug\net8.0\NotaCarioca.Dominio.dll
+  NotaCarioca.Dados -> D:\Github\desafio-dotnet-senior\legado\src\NotaCarioca.Dados\bin\Debug\net8.0\NotaCarioca.Dados.dll
+  NotaCarioca.Servicos -> D:\Github\desafio-dotnet-senior\legado\src\NotaCarioca.Servicos\bin\Debug\net8.0\NotaCarioca.Servicos.dll
+  NotaCarioca.Testes -> D:\Github\desafio-dotnet-senior\legado\tests\NotaCarioca.Testes\bin\Debug\net8.0\NotaCarioca.Testes.dll
+Execução de teste para D:\Github\desafio-dotnet-senior\legado\tests\NotaCarioca.Testes\bin\Debug\net8.0\NotaCarioca.Testes.dll (.NETCoreApp,Version=v8.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+  Aprovado GerarNfse_EmissoesConcorrentesDoMesmoPrestador_GeraNumerosConsecutivos [15 s]
+  Aprovado GerarNfse_RollbackNaoConsomeNumeroFiscal [85 ms]
+  Aprovado GerarNfse_CancelamentoNaoReutilizaNumeroFiscal [106 ms]
+
+Execução de Teste Bem-sucedida.
+Total de testes: 3
+     Aprovados: 3
+Tempo total: 18.3461 Segundos

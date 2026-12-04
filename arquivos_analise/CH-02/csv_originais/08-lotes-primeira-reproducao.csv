@@ -1,0 +1,7 @@
+"PROTOCOLO","SITUACAO","QTD_RPS","ERROS"
+NC20261200001000,3,1,"<ListaMensagemRetorno><MensagemRetorno><IdentificacaoRps><Numero>900001</Numero><Serie>CH02A</Serie></IdentificacaoRps><Codigo>E999</Codigo><Mensagem>ORA-00001: unique constraint (NFSE_OWNER.UK_NFSE_NUMERO) violated on table NFSE_OWNER.NFSE columns (PRESTADOR_ID, NUMERO)
+ORA-03301: (ORA-00001 details) row with column values (PRESTADOR_ID:25, NUMERO:9) already exists
+ORA-06512: at &quot;NFSE_OWNER.PKG_NFSE&quot;, line 30
+ORA-06512: at line 1
+https://docs.oracle.com/error-help/db/ora-00001/</Mensagem><Correcao>Tente novamente mais tarde.</Correcao></MensagemRetorno></ListaMensagemRetorno>"
+NC20261200001001,4,1,

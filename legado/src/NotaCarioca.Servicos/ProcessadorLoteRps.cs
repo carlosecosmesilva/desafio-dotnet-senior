@@ -12,8 +12,6 @@ namespace NotaCarioca.Servicos
 {
     public class ProcessadorLoteRps
     {
-        private static List<ResultadoRps> _resultados = new List<ResultadoRps>();
-
         private LoteRepositorio _lotes = new LoteRepositorio();
         private RpsRepositorio _rps = new RpsRepositorio();
         private NfseRepositorio _nfse = new NfseRepositorio();
@@ -23,13 +21,17 @@ namespace NotaCarioca.Servicos
         // processa os lotes pendentes em paralelo, um thread por lote (vazao no fechamento do mes)
         public void ProcessarPendentes()
         {
-            List<string> pendentes = _lotes.ObterPendentes();
-            if (pendentes.Count == 0) return;
+            ProcessarLotes(_lotes.ObterPendentes());
+        }
 
-            Thread[] threads = new Thread[pendentes.Count];
-            for (int i = 0; i < pendentes.Count; i++)
+        internal void ProcessarLotes(List<string> protocolos)
+        {
+            if (protocolos.Count == 0) return;
+
+            Thread[] threads = new Thread[protocolos.Count];
+            for (int i = 0; i < protocolos.Count; i++)
             {
-                string protocolo = pendentes[i];
+                string protocolo = protocolos[i];
                 threads[i] = new Thread(delegate ()
                 {
                     try
@@ -52,9 +54,10 @@ namespace NotaCarioca.Servicos
 
         private void ProcessarLote(string protocolo)
         {
+            if (!_lotes.TentarIniciarProcessamento(protocolo)) return;
+
             DateTime inicio = DateTime.Now;
             string xml = _lotes.ObterXml(protocolo);
-            _lotes.AtualizarSituacao(protocolo, 2);
 
             XmlDocument doc = new XmlDocument();
             doc.LoadXml(xml);
@@ -66,7 +69,7 @@ namespace NotaCarioca.Servicos
 
             Console.WriteLine("[{0:HH:mm:ss}] processando lote {1} ({2} RPS)", DateTime.Now, protocolo, lote.Rps.Count);
 
-            _resultados.Clear();
+            List<ResultadoRps> resultados = new List<ResultadoRps>();
 
             Dictionary<string, decimal> itens = new Dictionary<string, decimal>();
             foreach (DataRow r in _contribuintes.ListarItensServico().Rows)
@@ -81,7 +84,7 @@ namespace NotaCarioca.Servicos
                 {
                     ResultadoRps res = ProcessarRps(conn, rps, prestadorId, regime, protocolo, itens);
                     if (res.Sucesso) competencias.Add(Competencia.PrimeiroDia(rps.DataEmissao));
-                    _resultados.Add(res);
+                    resultados.Add(res);
                 }
             }
 
@@ -93,9 +96,9 @@ namespace NotaCarioca.Servicos
 
             string erros = "";
             int qtdErros = 0;
-            for (int i = 0; i < _resultados.Count; i++)
+            for (int i = 0; i < resultados.Count; i++)
             {
-                ResultadoRps r = _resultados[i];
+                ResultadoRps r = resultados[i];
                 if (!r.Sucesso)
                 {
                     erros += XmlNfseBuilder.MensagemRps(r);
@@ -113,13 +116,15 @@ namespace NotaCarioca.Servicos
                 _lotes.AtualizarSituacao(protocolo, 4);
             }
             Console.WriteLine("[{0:HH:mm:ss}] lote {1} concluido em {2:0.0}s: {3} resultados, {4} com erro",
-                DateTime.Now, protocolo, (DateTime.Now - inicio).TotalSeconds, _resultados.Count, qtdErros);
+                DateTime.Now, protocolo, (DateTime.Now - inicio).TotalSeconds, resultados.Count, qtdErros);
         }
 
         private ResultadoRps ProcessarRps(OracleConnection conn, RpsLote rps, long prestadorId, string regime, string protocolo, Dictionary<string, decimal> itens)
         {
             ResultadoRps res = NovoResultado(rps);
 
+            if (!LeitorLoteRps.SerieValida(rps.Serie))
+                return Erro(res, CodigosRetorno.E063);
             if (!ValidadorDocumento.ValidarCpfOuCnpj(rps.TomadorDocumento))
                 return Erro(res, CodigosRetorno.E020);
             if (rps.ItemListaServico == null || !itens.ContainsKey(rps.ItemListaServico))
@@ -161,6 +166,9 @@ namespace NotaCarioca.Servicos
             }
             catch (OracleException ex)
             {
+                if (RpsRepositorio.EhViolacaoChaveNegocio(ex))
+                    return Erro(res, CodigosRetorno.E060);
+
                 res.Sucesso = false;
                 res.Codigo = CodigosRetorno.E999;
                 res.Mensagem = ex.Message;

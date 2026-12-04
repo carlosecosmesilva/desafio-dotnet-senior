@@ -8,4 +8,8 @@ for f in 01_schema 02_pkg_guia 03_pkg_nfse 04_triggers 05_seed_base 06_seed_volu
     echo "[init] $f.sql"
     sqlplus -s -L "$CONN" @/opt/nfse/db/$f.sql
 done
+echo "[init] migrations/002_ch02_unicidade_chave_negocio_rps.sql"
+sqlplus -s -L "$CONN" @/opt/nfse/db/migrations/002_ch02_unicidade_chave_negocio_rps.sql
+echo "[init] migrations/003_ch02_serializar_numeracao_nfse.sql"
+sqlplus -s -L "$CONN" @/opt/nfse/db/migrations/003_ch02_serializar_numeracao_nfse.sql
 echo "[init] concluido em $(( $(date +%s) - INICIO ))s"

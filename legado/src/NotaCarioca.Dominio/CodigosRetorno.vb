@@ -15,6 +15,7 @@ Public Class CodigosRetorno
     Public Const E060 As String = "E060"
     Public Const E061 As String = "E061"
     Public Const E062 As String = "E062"
+    Public Const E063 As String = "E063"
     Public Const E070 As String = "E070"
     Public Const E071 As String = "E071"
     Public Const E999 As String = "E999"
@@ -35,6 +36,7 @@ Public Class CodigosRetorno
         d.Add(E060, New String() {"RPS já informado.", "Um RPS só pode originar uma NFS-e."})
         d.Add(E061, New String() {"Item de serviço inexistente.", "Informe um item da lista de serviços (LC 116/2003)."})
         d.Add(E062, New String() {"Valor de serviços inválido.", "O valor de serviços deve ser maior que zero e maior ou igual às deduções."})
+        d.Add(E063, New String() {"Série do RPS inválida.", "Informe uma série não vazia com até 5 caracteres."})
         d.Add(E070, New String() {"Lote não encontrado.", "Verifique o protocolo informado."})
         d.Add(E071, New String() {"Lote ainda não processado.", "Aguarde e consulte novamente."})
         d.Add(E999, New String() {"Erro interno no processamento.", "Tente novamente mais tarde."})

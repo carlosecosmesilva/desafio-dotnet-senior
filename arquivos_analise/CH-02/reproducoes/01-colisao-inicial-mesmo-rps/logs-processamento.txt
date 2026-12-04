@@ -1,0 +1,28 @@
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+webservices-1  |       Request starting HTTP/1.1 GET http://127.0.0.1:8080/health - - -
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+webservices-1  |       Executing endpoint 'HTTP: GET /health'
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+webservices-1  |       Executed endpoint 'HTTP: GET /health'
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+webservices-1  |       Request finished HTTP/1.1 GET http://127.0.0.1:8080/health - 200 - - 74.9934ms
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+webservices-1  |       Request starting HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - text/xml;+charset=utf-8 2372
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+webservices-1  |       Executing endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+webservices-1  |       Request starting HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - text/xml;+charset=utf-8 2372
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+webservices-1  |       Executing endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+webservices-1  |       Executed endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+webservices-1  |       Request finished HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - 200 - text/xml;+charset=utf-8 592.3951ms
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+webservices-1  |       Executed endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+webservices-1  |       Request finished HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - 200 - text/xml;+charset=utf-8 265.8227ms
+webservices-1  | [20:04:43] processando lote NC20261200001001 (1 RPS)
+webservices-1  | [20:04:43] processando lote NC20261200001000 (1 RPS)
+webservices-1  | [20:04:44] lote NC20261200001001 concluido em 0.8s: 1 resultados, 0 com erro
+webservices-1  | [20:04:44] lote NC20261200001000 concluido em 0.9s: 2 resultados, 1 com erro

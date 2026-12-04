@@ -7,6 +7,15 @@ namespace NotaCarioca.Dados
 {
     public class RpsRepositorio
     {
+        public const string ConstraintChaveNegocio = "UK_RPS_PRESTADOR_SERIE_NUMERO";
+
+        public static bool EhViolacaoChaveNegocio(OracleException ex)
+        {
+            return ex != null &&
+                   ex.Number == 1 &&
+                   ex.Message.IndexOf(ConstraintChaveNegocio, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
         public bool Existe(OracleConnection conn, OracleTransaction tx, long prestadorId, string serie, long numero)
         {
             string sql = "SELECT COUNT(*) FROM RPS WHERE PRESTADOR_ID = :prest AND SERIE = :serie AND NUMERO = :num";

@@ -42,13 +42,21 @@ CREATE OR REPLACE PACKAGE BODY PKG_NFSE AS
                          o_nfse_id        OUT NUMBER,
                          o_numero         OUT NUMBER,
                          o_codigo_verificacao OUT VARCHAR2) IS
-        v_numero NUMBER;
+        v_numero      NUMBER;
+        v_prestador_id CONTRIBUINTES.ID%TYPE;
     BEGIN
         -- numeracao sequencial por prestador, sem buracos (exigencia fiscal)
+        -- O bloqueio dura ate o commit/rollback da transacao do chamador.
+        SELECT ID
+          INTO v_prestador_id
+          FROM CONTRIBUINTES
+         WHERE ID = p_prestador_id
+           FOR UPDATE;
+
         SELECT NVL(MAX(NUMERO), 0) + 1
           INTO v_numero
           FROM NFSE
-         WHERE PRESTADOR_ID = p_prestador_id;
+         WHERE PRESTADOR_ID = v_prestador_id;
 
         o_nfse_id := SEQ_NFSE.NEXTVAL;
         o_numero := v_numero;
@@ -57,7 +65,7 @@ CREATE OR REPLACE PACKAGE BODY PKG_NFSE AS
         INSERT INTO NFSE (ID, PRESTADOR_ID, NUMERO, CODIGO_VERIFICACAO, DT_EMISSAO, COMPETENCIA, ITEM_SERVICO,
                           DISCRIMINACAO, VALOR_SERVICOS, VALOR_DEDUCOES, BASE_CALCULO, ALIQUOTA, VALOR_ISS,
                           ISS_RETIDO, TOMADOR_DOCUMENTO, TOMADOR_RAZAO, SITUACAO, RPS_ID)
-        VALUES (o_nfse_id, p_prestador_id, o_numero, o_codigo_verificacao, SYSDATE, p_competencia, p_item,
+        VALUES (o_nfse_id, v_prestador_id, o_numero, o_codigo_verificacao, SYSDATE, p_competencia, p_item,
                 p_discriminacao, p_valor_servicos, p_valor_deducoes, p_valor_servicos - p_valor_deducoes,
                 p_aliquota, p_valor_iss, p_iss_retido, p_tomador_doc, p_tomador_razao, 'N', p_rps_id);
 

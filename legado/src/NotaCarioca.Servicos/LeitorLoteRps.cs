@@ -31,6 +31,11 @@ namespace NotaCarioca.Servicos
             return n.InnerText.Trim();
         }
 
+        public static bool SerieValida(string serie)
+        {
+            return !String.IsNullOrWhiteSpace(serie) && serie.Length <= 5;
+        }
+
         public static decimal Decimal(string s)
         {
             decimal d;

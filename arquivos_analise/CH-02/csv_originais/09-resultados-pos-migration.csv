@@ -1,0 +1,11 @@
+"PROTOCOLO","NUMERO_LOTE","SITUACAO","QTD_RPS","ERROS"
+"NC20261200001002",9902,3,1,"<ListaMensagemRetorno><MensagemRetorno><IdentificacaoRps><Numero>900002</Numero><Serie>CH02B</Serie></IdentificacaoRps><Codigo>E060</Codigo><Mensagem>RPS já informado.</Mensagem><Correcao>Um RPS só pode originar uma NFS-e.</Correcao></MensagemRetorno></ListaMensagemRetorno>"
+"NC20261200001003",9902,4,1,
+"NC20261200001004",9903,3,1,"<ListaMensagemRetorno><MensagemRetorno><IdentificacaoRps><Numero>900002</Numero><Serie></Serie></IdentificacaoRps><Codigo>E063</Codigo><Mensagem>Série do RPS não informada.</Mensagem><Correcao>Informe uma série para o RPS.</Correcao></MensagemRetorno></ListaMensagemRetorno>"
+
+"RPS_ID","PRESTADOR_ID","SERIE","NUMERO","PROTOCOLO","NFSE_ID"
+1014,25,"CH02B",900002,"NC20261200001003",2005264
+
+"NFSE_ID","NUMERO_NFSE","RPS_ID","PROTOCOLO"
+2005264,10,1014,"NC20261200001003"
+

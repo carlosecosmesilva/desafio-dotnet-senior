@@ -71,6 +71,14 @@ namespace NotaCarioca.Dados
                 OracleHelper.P("prot", protocolo));
         }
 
+        public bool TentarIniciarProcessamento(string protocolo)
+        {
+            int atualizados = OracleHelper.ExecuteNonQuery(
+                "UPDATE LOTES_RPS SET SITUACAO = 2 WHERE PROTOCOLO = :prot AND SITUACAO = 1",
+                OracleHelper.P("prot", protocolo));
+            return atualizados == 1;
+        }
+
         public void SalvarErros(string protocolo, string xmlErros)
         {
             OracleHelper.ExecuteNonQuery("UPDATE LOTES_RPS SET ERROS = :erros WHERE PROTOCOLO = :prot",

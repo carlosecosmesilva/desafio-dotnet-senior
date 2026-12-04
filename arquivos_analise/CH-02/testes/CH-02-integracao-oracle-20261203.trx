@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="dca04a65-c660-4a1a-a100-83e1b74edf6f" name="carlo@CADU-DESKTOP 2026-12-03 20:07:08" runUser="CADU-DESKTOP\carlo" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-03T20:07:08.4870863-03:00" queuing="2026-12-03T20:07:08.4870867-03:00" start="2026-12-03T20:06:55.0107233-03:00" finish="2026-12-03T20:07:10.1557525-03:00" />
+  <TestSettings name="default" id="ffa4c9fe-15bf-497c-af13-6e457c486807">
+    <Deployment runDeploymentRoot="carlo_CADU-DESKTOP_2026-12-03_20_07_08" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="0a190ff1-8876-4787-af96-8ad76ee337d6" testId="1e1a1e95-2eca-b782-fcdb-b571924272ca" testName="ProcessarLotesConcorrentes_MesmoProtocolo_EProcessadoUmaUnicaVez" computerName="CADU-DESKTOP" duration="00:00:00.1315316" startTime="2026-12-03T20:07:09.7422144-03:00" endTime="2026-12-03T20:07:09.8739292-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a190ff1-8876-4787-af96-8ad76ee337d6">
+      <Output>
+        <StdOut>[20:07:09] processando lote NC20261200001052 (1 RPS)&#xD;
+[20:07:09] lote NC20261200001052 concluido em 0.1s: 1 resultados, 0 com erro</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="56b6b294-01ed-4b20-a84b-d75a6a8feb56" testId="4141a798-5c7c-2652-3cbf-07bbdc4a5d48" testName="GerarNfse_CancelamentoNaoReutilizaNumeroFiscal" computerName="CADU-DESKTOP" duration="00:00:00.1308169" startTime="2026-12-03T20:07:08.5143696-03:00" endTime="2026-12-03T20:07:08.6456396-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56b6b294-01ed-4b20-a84b-d75a6a8feb56" />
+    <UnitTestResult executionId="2ea3f9e2-6bda-45ce-93de-3655706e727a" testId="d5ce89ef-4bc6-17ef-f9c3-c75aad09dcbd" testName="GerarNfse_RollbackNaoConsomeNumeroFiscal" computerName="CADU-DESKTOP" duration="00:00:00.0762707" startTime="2026-12-03T20:07:08.4372541-03:00" endTime="2026-12-03T20:07:08.5138942-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ea3f9e2-6bda-45ce-93de-3655706e727a" />
+    <UnitTestResult executionId="4b675de0-ddce-4387-9d73-29df20f2120f" testId="19562e23-ff73-cdba-dd92-a374ca9c5709" testName="Inserir_RpsComMesmoPrestadorSerieNumero_DeveSerRejeitado" computerName="CADU-DESKTOP" duration="00:00:00.1253702" startTime="2026-12-03T20:07:09.8740243-03:00" endTime="2026-12-03T20:07:10.0011861-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b675de0-ddce-4387-9d73-29df20f2120f" />
+    <UnitTestResult executionId="24739df1-d207-4553-a7c9-1c301937b156" testId="4fc55bf7-b9e6-e158-ca69-31dcfdcccba1" testName="ProcessarLotesConcorrentes_SalvaSomenteErrosDoProprioLote" computerName="CADU-DESKTOP" duration="00:00:01.0955413" startTime="2026-12-03T20:07:08.6458298-03:00" endTime="2026-12-03T20:07:09.7417305-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="24739df1-d207-4553-a7c9-1c301937b156">
+      <Output>
+        <StdOut>[20:07:09] processando lote NC20261200001046 (12 RPS)&#xD;
+[20:07:09] processando lote NC20261200001050 (12 RPS)&#xD;
+[20:07:09] processando lote NC20261200001049 (12 RPS)&#xD;
+[20:07:09] processando lote NC20261200001044 (12 RPS)&#xD;
+[20:07:09] processando lote NC20261200001051 (12 RPS)&#xD;
+[20:07:09] processando lote NC20261200001045 (12 RPS)&#xD;
+[20:07:09] processando lote NC20261200001047 (12 RPS)&#xD;
+[20:07:09] processando lote NC20261200001048 (12 RPS)&#xD;
+[20:07:09] lote NC20261200001044 concluido em 0.3s: 12 resultados, 12 com erro&#xD;
+[20:07:09] lote NC20261200001047 concluido em 0.3s: 12 resultados, 12 com erro&#xD;
+[20:07:09] lote NC20261200001049 concluido em 0.3s: 12 resultados, 12 com erro&#xD;
+[20:07:09] lote NC20261200001048 concluido em 0.3s: 12 resultados, 12 com erro&#xD;
+[20:07:09] lote NC20261200001051 concluido em 0.2s: 12 resultados, 12 com erro&#xD;
+[20:07:09] lote NC20261200001046 concluido em 0.3s: 12 resultados, 12 com erro&#xD;
+[20:07:09] lote NC20261200001045 concluido em 0.3s: 12 resultados, 12 com erro&#xD;
+[20:07:09] lote NC20261200001050 concluido em 0.3s: 12 resultados, 12 com erro</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="be1b5423-5ba9-4f54-b128-7373d1408d03" testId="a27d8b47-76fa-3682-76ec-5694ac4bf04d" testName="GerarNfse_EmissoesConcorrentesDoMesmoPrestador_GeraNumerosConsecutivos" computerName="CADU-DESKTOP" duration="00:00:11.5454016" startTime="2026-12-03T20:06:56.8292454-03:00" endTime="2026-12-03T20:07:08.4148815-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be1b5423-5ba9-4f54-b128-7373d1408d03" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Inserir_RpsComMesmoPrestadorSerieNumero_DeveSerRejeitado" storage="d:\github\desafio-dotnet-senior\legado\tests\notacarioca.testes\bin\debug\net8.0\notacarioca.testes.dll" id="19562e23-ff73-cdba-dd92-a374ca9c5709">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="4b675de0-ddce-4387-9d73-29df20f2120f" />
+      <TestMethod codeBase="D:\Github\desafio-dotnet-senior\legado\tests\NotaCarioca.Testes\bin\Debug\net8.0\NotaCarioca.Testes.dll" adapterTypeName="executor://mstestadapter/v2" className="NotaCarioca.Testes.RpsRepositorioIntegrationTests" name="Inserir_RpsComMesmoPrestadorSerieNumero_DeveSerRejeitado" />
+    </UnitTest>
+    <UnitTest name="ProcessarLotesConcorrentes_SalvaSomenteErrosDoProprioLote" storage="d:\github\desafio-dotnet-senior\legado\tests\notacarioca.testes\bin\debug\net8.0\notacarioca.testes.dll" id="4fc55bf7-b9e6-e158-ca69-31dcfdcccba1">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="24739df1-d207-4553-a7c9-1c301937b156" />
+      <TestMethod codeBase="D:\Github\desafio-dotnet-senior\legado\tests\NotaCarioca.Testes\bin\Debug\net8.0\NotaCarioca.Testes.dll" adapterTypeName="executor://mstestadapter/v2" className="NotaCarioca.Testes.ProcessadorLoteRpsIntegrationTests" name="ProcessarLotesConcorrentes_SalvaSomenteErrosDoProprioLote" />
+    </UnitTest>
+    <UnitTest name="ProcessarLotesConcorrentes_MesmoProtocolo_EProcessadoUmaUnicaVez" storage="d:\github\desafio-dotnet-senior\legado\tests\notacarioca.testes\bin\debug\net8.0\notacarioca.testes.dll" id="1e1a1e95-2eca-b782-fcdb-b571924272ca">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="0a190ff1-8876-4787-af96-8ad76ee337d6" />
+      <TestMethod codeBase="D:\Github\desafio-dotnet-senior\legado\tests\NotaCarioca.Testes\bin\Debug\net8.0\NotaCarioca.Testes.dll" adapterTypeName="executor://mstestadapter/v2" className="NotaCarioca.Testes.ProcessadorLoteRpsIntegrationTests" name="ProcessarLotesConcorrentes_MesmoProtocolo_EProcessadoUmaUnicaVez" />
+    </UnitTest>
+    <UnitTest name="GerarNfse_CancelamentoNaoReutilizaNumeroFiscal" storage="d:\github\desafio-dotnet-senior\legado\tests\notacarioca.testes\bin\debug\net8.0\notacarioca.testes.dll" id="4141a798-5c7c-2652-3cbf-07bbdc4a5d48">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="56b6b294-01ed-4b20-a84b-d75a6a8feb56" />
+      <TestMethod codeBase="D:\Github\desafio-dotnet-senior\legado\tests\NotaCarioca.Testes\bin\Debug\net8.0\NotaCarioca.Testes.dll" adapterTypeName="executor://mstestadapter/v2" className="NotaCarioca.Testes.NumeracaoNfseIntegrationTests" name="GerarNfse_CancelamentoNaoReutilizaNumeroFiscal" />
+    </UnitTest>
+    <UnitTest name="GerarNfse_RollbackNaoConsomeNumeroFiscal" storage="d:\github\desafio-dotnet-senior\legado\tests\notacarioca.testes\bin\debug\net8.0\notacarioca.testes.dll" id="d5ce89ef-4bc6-17ef-f9c3-c75aad09dcbd">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="2ea3f9e2-6bda-45ce-93de-3655706e727a" />
+      <TestMethod codeBase="D:\Github\desafio-dotnet-senior\legado\tests\NotaCarioca.Testes\bin\Debug\net8.0\NotaCarioca.Testes.dll" adapterTypeName="executor://mstestadapter/v2" className="NotaCarioca.Testes.NumeracaoNfseIntegrationTests" name="GerarNfse_RollbackNaoConsomeNumeroFiscal" />
+    </UnitTest>
+    <UnitTest name="GerarNfse_EmissoesConcorrentesDoMesmoPrestador_GeraNumerosConsecutivos" storage="d:\github\desafio-dotnet-senior\legado\tests\notacarioca.testes\bin\debug\net8.0\notacarioca.testes.dll" id="a27d8b47-76fa-3682-76ec-5694ac4bf04d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Integration" />
+      </TestCategory>
+      <Execution id="be1b5423-5ba9-4f54-b128-7373d1408d03" />
+      <TestMethod codeBase="D:\Github\desafio-dotnet-senior\legado\tests\NotaCarioca.Testes\bin\Debug\net8.0\NotaCarioca.Testes.dll" adapterTypeName="executor://mstestadapter/v2" className="NotaCarioca.Testes.NumeracaoNfseIntegrationTests" name="GerarNfse_EmissoesConcorrentesDoMesmoPrestador_GeraNumerosConsecutivos" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1e1a1e95-2eca-b782-fcdb-b571924272ca" executionId="0a190ff1-8876-4787-af96-8ad76ee337d6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4141a798-5c7c-2652-3cbf-07bbdc4a5d48" executionId="56b6b294-01ed-4b20-a84b-d75a6a8feb56" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d5ce89ef-4bc6-17ef-f9c3-c75aad09dcbd" executionId="2ea3f9e2-6bda-45ce-93de-3655706e727a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19562e23-ff73-cdba-dd92-a374ca9c5709" executionId="4b675de0-ddce-4387-9d73-29df20f2120f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4fc55bf7-b9e6-e158-ca69-31dcfdcccba1" executionId="24739df1-d207-4553-a7c9-1c301937b156" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a27d8b47-76fa-3682-76ec-5694ac4bf04d" executionId="be1b5423-5ba9-4f54-b128-7373d1408d03" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados que não estão em uma lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos os resultados carregados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EnviarLoteRpsEnvio>
+  <LoteRps Id="lote9903">
+    <NumeroLote>9903</NumeroLote>
+    <Prestador>
+      <Cnpj>00000000000000</Cnpj>
+      <InscricaoMunicipal>10000025</InscricaoMunicipal>
+    </Prestador>
+    <QuantidadeRps>1</QuantidadeRps>
+    <ListaRps>
+      <Rps>
+        <InfRps Id="rps900002">
+          <IdentificacaoRps>
+            <Numero>900002</Numero>
+            <Serie></Serie>
+            <Tipo>1</Tipo>
+          </IdentificacaoRps>
+          <DataEmissao>2026-12-02T21:20:31</DataEmissao>
+          <Servico>
+            <Valores>
+              <ValorServicos>1434.93</ValorServicos>
+              <ValorDeducoes>143.49</ValorDeducoes>
+              <IssRetido>1</IssRetido>
+            </Valores>
+            <ItemListaServico>13.02</ItemListaServico>
+            <Discriminacao>Prestacao de servicos conforme contrato e ordem de servico 900002. Atividades executadas no periodo, incluindo levantamento de requisitos, execucao, acompanhamento, relatorios gerenciais, suporte presencial e remoto, treinamento da equipe do tomador, visitas tecnicas e demais atividades previstas no escopo contratado, conforme detalhamento anexo a ordem de servico. Valores ja consideram materiais e deslocamentos quando aplicavel. Documento emitido para fins de teste.</Discriminacao>
+          </Servico>
+          <Tomador>
+            <IdentificacaoTomador>
+              <CpfCnpj>
+                <Cnpj>12469134000135</Cnpj>
+              </CpfCnpj>
+            </IdentificacaoTomador>
+            <RazaoSocial>TOMADOR SINTETICO 124691</RazaoSocial>
+          </Tomador>
+        </InfRps>
+      </Rps>
+    </ListaRps>
+  </LoteRps>
+</EnviarLoteRpsEnvio>

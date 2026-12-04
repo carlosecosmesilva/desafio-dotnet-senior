@@ -1,0 +1,38 @@
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+webservices-1  |       Request starting HTTP/1.1 GET http://127.0.0.1:8080/health - - -
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+webservices-1  |       Executing endpoint 'HTTP: GET /health'
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+webservices-1  |       Executed endpoint 'HTTP: GET /health'
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+webservices-1  |       Request finished HTTP/1.1 GET http://127.0.0.1:8080/health - 200 - - 110.7669ms
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+webservices-1  |       Request starting HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - text/xml;+charset=utf-8 2372
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+webservices-1  |       Executing endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+webservices-1  |       Request starting HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - text/xml;+charset=utf-8 2372
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+webservices-1  |       Executing endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+webservices-1  |       Executed endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+webservices-1  |       Executed endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+webservices-1  |       Request finished HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - 200 - text/xml;+charset=utf-8 627.3783ms
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+webservices-1  |       Request finished HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - 200 - text/xml;+charset=utf-8 555.1371ms
+webservices-1  | [21:21:46] processando lote NC20261200001003 (1 RPS)
+webservices-1  | [21:21:46] processando lote NC20261200001002 (1 RPS)
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+webservices-1  |       Request starting HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - text/xml;+charset=utf-8 2367
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+webservices-1  |       Executing endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | [21:21:47] lote NC20261200001003 concluido em 0.6s: 1 resultados, 0 com erro
+webservices-1  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+webservices-1  |       Executed endpoint 'HTTP: POST /NfseWS.asmx'
+webservices-1  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+webservices-1  |       Request finished HTTP/1.1 POST http://127.0.0.1:8080/NfseWS.asmx - 200 - text/xml;+charset=utf-8 293.8528ms
+webservices-1  | [21:21:47] lote NC20261200001002 concluido em 0.7s: 1 resultados, 1 com erro
+webservices-1  | [21:21:49] processando lote NC20261200001004 (1 RPS)
+webservices-1  | [21:21:49] lote NC20261200001004 concluido em 1.2s: 1 resultados, 1 com erro
