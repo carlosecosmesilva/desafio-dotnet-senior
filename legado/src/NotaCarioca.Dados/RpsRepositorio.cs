@@ -31,17 +31,24 @@ namespace NotaCarioca.Dados
         {
             long id = Convert.ToInt64(OracleHelper.ExecuteScalar(conn, tx, "SELECT SEQ_RPS.NEXTVAL FROM DUAL"));
 
-            string digitos = ValidadorDocumento.SomenteDigitos(tomadorDoc);
+            string documento = ValidadorDocumento.NormalizarCpfOuCnpj(tomadorDoc);
             object cnpj = DBNull.Value;
+            object cnpjTexto = DBNull.Value;
             object cpf = DBNull.Value;
-            if (digitos.Length == 14)
-                cnpj = ValidadorDocumento.ParaNumero(tomadorDoc);
-            else if (digitos.Length == 11)
-                cpf = ValidadorDocumento.ParaNumero(tomadorDoc);
+            if (documento.Length == 14)
+            {
+                cnpjTexto = documento;
+                if (ValidadorDocumento.SomenteDigitos(documento) == documento)
+                    cnpj = ValidadorDocumento.ParaNumero(documento);
+            }
+            else if (documento.Length == 11)
+            {
+                cpf = ValidadorDocumento.ParaNumero(documento);
+            }
 
             string sql = "INSERT INTO RPS (ID, PRESTADOR_ID, NUMERO, SERIE, TIPO, DT_EMISSAO, PROTOCOLO, " +
-                         "TOMADOR_CNPJ, TOMADOR_CPF, TOMADOR_RAZAO) " +
-                         "VALUES (:id, :prest, :num, :serie, :tipo, :dt, :prot, :cnpj, :cpf, :razao)";
+                         "TOMADOR_CNPJ, TOMADOR_CNPJ_TEXTO, TOMADOR_CPF, TOMADOR_RAZAO) " +
+                         "VALUES (:id, :prest, :num, :serie, :tipo, :dt, :prot, :cnpj, :cnpjTexto, :cpf, :razao)";
             OracleHelper.ExecuteNonQuery(conn, tx, sql,
                 OracleHelper.P("id", id),
                 OracleHelper.P("prest", prestadorId),
@@ -51,6 +58,7 @@ namespace NotaCarioca.Dados
                 OracleHelper.P("dt", OracleDbType.Date, dtEmissao),
                 OracleHelper.P("prot", protocolo),
                 OracleHelper.P("cnpj", OracleDbType.Int64, cnpj),
+                OracleHelper.P("cnpjTexto", OracleDbType.Varchar2, cnpjTexto),
                 OracleHelper.P("cpf", OracleDbType.Int64, cpf),
                 OracleHelper.P("razao", tomadorRazao));
             return id;

@@ -91,7 +91,9 @@ namespace NotaCarioca.Servicos
 
             string docOriginal = Convert.ToString(r["TOMADOR_DOCUMENTO"]);
             string tag = docOriginal.Length > 11 ? "Cnpj" : "Cpf";
-            string docNumero = Convert.ToInt64(r["TOMADOR_DOCUMENTO"]).ToString();
+            string docNumero = docOriginal;
+            if (ValidadorDocumento.SomenteDigitos(docOriginal) == docOriginal)
+                docNumero = Convert.ToInt64(docOriginal).ToString(Inv);
             sb.Append("<TomadorServico><IdentificacaoTomador><CpfCnpj>");
             sb.Append("<").Append(tag).Append(">").Append(docNumero).Append("</").Append(tag).Append(">");
             sb.Append("</CpfCnpj></IdentificacaoTomador>");

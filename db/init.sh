@@ -14,4 +14,6 @@ echo "[init] migrations/003_ch02_serializar_numeracao_nfse.sql"
 sqlplus -s -L "$CONN" @/opt/nfse/db/migrations/003_ch02_serializar_numeracao_nfse.sql
 echo "[init] migrations/004_ch05_recalcular_guia_apos_alterar_nfse.sql"
 sqlplus -s -L "$CONN" @/opt/nfse/db/migrations/004_ch05_recalcular_guia_apos_alterar_nfse.sql
+echo "[init] migrations/005_cnpj_alfanumerico.sql"
+sqlplus -s -L "$CONN" @/opt/nfse/db/migrations/005_cnpj_alfanumerico.sql
 echo "[init] concluido em $(( $(date +%s) - INICIO ))s"

@@ -127,10 +127,14 @@ namespace NotaCarioca.Testes
                 }
 
                 DataTable lote = OracleHelper.ExecuteDataTable(
-                    "SELECT SITUACAO FROM LOTES_RPS WHERE PROTOCOLO = :prot",
+                    "SELECT SITUACAO, DBMS_LOB.SUBSTR(ERROS, 4000, 1) AS ERROS " +
+                    "FROM LOTES_RPS WHERE PROTOCOLO = :prot",
                     OracleHelper.P("prot", OracleDbType.Varchar2, protocolo));
                 Assert.AreEqual(1, lote.Rows.Count);
-                Assert.AreEqual(4, Convert.ToInt32(lote.Rows[0]["SITUACAO"]));
+                Assert.AreEqual(
+                    4,
+                    Convert.ToInt32(lote.Rows[0]["SITUACAO"]),
+                    "O lote não concluiu; erros dos RPS: " + Convert.ToString(lote.Rows[0]["ERROS"]));
 
                 object quantidadeNfse = OracleHelper.ExecuteScalar(
                     "SELECT COUNT(*) FROM NFSE WHERE PRESTADOR_ID = :prestador",
@@ -151,16 +155,114 @@ namespace NotaCarioca.Testes
             }
         }
 
+        [TestMethod]
+        [TestCategory("Integration")]
+        public void CnpjAlfanumerico_FluxoDeLoteConsultaECancelamento()
+        {
+            const string cnpj = "12ABC34501DE35";
+            string inscricao;
+            long prestadorId = CriarPrestador(cnpj, out inscricao);
+            string protocolo = null;
+
+            try
+            {
+                DateTime emissao = DateTime.Now;
+                string xmlLote = CriarXmlLote(
+                    100,
+                    900001,
+                    null,
+                    1,
+                    cnpj,
+                    cnpj,
+                    inscricao,
+                    emissao);
+                XmlDocument respostaRecepcao = LeitorLoteRps.Carregar(
+                    new RecepcaoLoteServico().Recepcionar(xmlLote));
+                protocolo = LeitorLoteRps.Texto(respostaRecepcao.DocumentElement, "Protocolo");
+                Assert.IsFalse(string.IsNullOrEmpty(protocolo), "A recepção deve retornar um protocolo.");
+
+                new ProcessadorLoteRps().ProcessarLotes(new List<string> { protocolo });
+
+                DataTable lote = OracleHelper.ExecuteDataTable(
+                    "SELECT SITUACAO FROM LOTES_RPS WHERE PROTOCOLO = :prot",
+                    OracleHelper.P("prot", OracleDbType.Varchar2, protocolo));
+                Assert.AreEqual(1, lote.Rows.Count);
+                Assert.AreEqual(4, Convert.ToInt32(lote.Rows[0]["SITUACAO"]));
+
+                DataTable documentos = OracleHelper.ExecuteDataTable(
+                    "SELECT r.TOMADOR_CNPJ, r.TOMADOR_CNPJ_TEXTO, r.TOMADOR_CPF, " +
+                    "n.TOMADOR_DOCUMENTO, n.NUMERO AS NFSE_NUMERO " +
+                    "FROM RPS r JOIN NFSE n ON n.ID = r.NFSE_ID WHERE r.PROTOCOLO = :prot",
+                    OracleHelper.P("prot", OracleDbType.Varchar2, protocolo));
+                Assert.AreEqual(1, documentos.Rows.Count);
+                Assert.AreEqual(DBNull.Value, documentos.Rows[0]["TOMADOR_CNPJ"]);
+                Assert.AreEqual(cnpj, Convert.ToString(documentos.Rows[0]["TOMADOR_CNPJ_TEXTO"]));
+                Assert.AreEqual(DBNull.Value, documentos.Rows[0]["TOMADOR_CPF"]);
+                Assert.AreEqual(cnpj, Convert.ToString(documentos.Rows[0]["TOMADOR_DOCUMENTO"]));
+
+                string dataInicial = emissao.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                string dataFinal = emissao.Date.AddDays(1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                string periodo = "<PeriodoEmissao><DataInicial>" + dataInicial +
+                    "</DataInicial><DataFinal>" + dataFinal + "</DataFinal></PeriodoEmissao>";
+                string cnpjFormatado = "12.abc.345/01de-35";
+                string consultaEmitidas =
+                    "<ConsultarNfseEnvio><Prestador><Cnpj>" + cnpjFormatado +
+                    "</Cnpj><InscricaoMunicipal>" + inscricao +
+                    "</InscricaoMunicipal></Prestador><Tomador><CpfCnpj><Cnpj>" + cnpjFormatado +
+                    "</Cnpj></CpfCnpj></Tomador>" + periodo + "</ConsultarNfseEnvio>";
+                string respostaEmitidas = new ConsultaNfseServico().ConsultarNfse(consultaEmitidas);
+                StringAssert.Contains(respostaEmitidas, "<Cnpj>" + cnpj + "</Cnpj>");
+
+                string consultaTomadas =
+                    "<ConsultarNfseServicoTomadoEnvio><Consulente><CpfCnpj><Cnpj>" + cnpjFormatado +
+                    "</Cnpj></CpfCnpj></Consulente>" + periodo +
+                    "</ConsultarNfseServicoTomadoEnvio>";
+                string respostaTomadas =
+                    new ConsultaNfseServico().ConsultarNfseServicoTomado(consultaTomadas);
+                StringAssert.Contains(respostaTomadas, "<Cnpj>" + cnpj + "</Cnpj>");
+
+                string numeroNfse = Convert.ToString(documentos.Rows[0]["NFSE_NUMERO"]);
+                string pedidoCancelamento =
+                    "<CancelarNfseEnvio><Pedido><InfPedidoCancelamento>" +
+                    "<IdentificacaoNfse><Numero>" + numeroNfse + "</Numero><Cnpj>" + cnpj +
+                    "</Cnpj><InscricaoMunicipal>" + inscricao +
+                    "</InscricaoMunicipal></IdentificacaoNfse><CodigoCancelamento>1</CodigoCancelamento>" +
+                    "<Motivo>Teste CNPJ alfanumerico</Motivo></InfPedidoCancelamento></Pedido></CancelarNfseEnvio>";
+                string respostaCancelamento = new CancelamentoNfseServico().Cancelar(pedidoCancelamento);
+                StringAssert.Contains(respostaCancelamento, "<Cnpj>" + cnpj + "</Cnpj>");
+
+                DataTable situacao = OracleHelper.ExecuteDataTable(
+                    "SELECT n.SITUACAO, g.VALOR_ISS FROM NFSE n " +
+                    "JOIN GUIAS g ON g.PRESTADOR_ID = n.PRESTADOR_ID AND g.COMPETENCIA = n.COMPETENCIA " +
+                    "WHERE n.PRESTADOR_ID = :prestador AND n.NUMERO = :numero",
+                    OracleHelper.P("prestador", OracleDbType.Int64, prestadorId),
+                    OracleHelper.P("numero", OracleDbType.Int64, Convert.ToInt64(numeroNfse)));
+                Assert.AreEqual("C", Convert.ToString(situacao.Rows[0]["SITUACAO"]));
+                Assert.AreEqual(0m, Convert.ToDecimal(situacao.Rows[0]["VALOR_ISS"]));
+            }
+            finally
+            {
+                RemoverDadosDeTeste(prestadorId);
+            }
+        }
+
         private static long CriarPrestador()
+        {
+            string inscricao;
+            return CriarPrestador(null, out inscricao);
+        }
+
+        private static long CriarPrestador(string documento, out string inscricao)
         {
             using (OracleConnection conn = OracleHelper.AbrirConexao())
             using (OracleTransaction tx = conn.BeginTransaction())
             {
                 long prestadorId = Convert.ToInt64(
                     OracleHelper.ExecuteScalar(conn, tx, "SELECT SEQ_CONTRIBUINTES.NEXTVAL FROM DUAL"));
-                string inscricao = "9" +
+                inscricao = "9" +
                     (prestadorId % 10000000).ToString("D7", CultureInfo.InvariantCulture);
-                string documento = prestadorId.ToString("D14", CultureInfo.InvariantCulture);
+                if (documento == null)
+                    documento = prestadorId.ToString("D14", CultureInfo.InvariantCulture);
 
                 OracleHelper.ExecuteNonQuery(
                     conn,
@@ -181,25 +283,33 @@ namespace NotaCarioca.Testes
             long numeroLote,
             long primeiroNumero,
             string codigoErro,
-            int quantidadeRps)
+            int quantidadeRps,
+            string documentoTomador = null,
+            string documentoPrestador = "00000000000000",
+            string inscricaoMunicipal = "10000001",
+            DateTime? dataEmissao = null)
         {
+            DateTime emissao = dataEmissao ?? new DateTime(2026, 10, 1, 10, 0, 0);
             StringBuilder xml = new StringBuilder();
             xml.Append("<EnviarLoteRpsEnvio><LoteRps><NumeroLote>")
                 .Append(numeroLote.ToString(CultureInfo.InvariantCulture))
-                .Append("</NumeroLote><Prestador><InscricaoMunicipal>10000001</InscricaoMunicipal>")
+                .Append("</NumeroLote><Prestador><Cnpj>").Append(documentoPrestador)
+                .Append("</Cnpj><InscricaoMunicipal>").Append(inscricaoMunicipal).Append("</InscricaoMunicipal>")
                 .Append("</Prestador><QuantidadeRps>").Append(quantidadeRps)
                 .Append("</QuantidadeRps><ListaRps>");
 
             for (int i = 0; i < quantidadeRps; i++)
             {
                 long numero = primeiroNumero + i;
-                string documento = codigoErro == "E020" ? "11111111111111" : "11222333000181";
+                string documento = documentoTomador ??
+                    (codigoErro == "E020" ? "11111111111111" : "11222333000181");
                 string itemServico = codigoErro == "E061" ? "INVALIDO" : "13.02";
 
                 xml.Append("<Rps><InfRps><IdentificacaoRps><Numero>")
                     .Append(numero.ToString(CultureInfo.InvariantCulture))
                     .Append("</Numero><Serie>CH02</Serie><Tipo>1</Tipo></IdentificacaoRps>")
-                    .Append("<DataEmissao>2026-10-01T10:00:00</DataEmissao>")
+                    .Append("<DataEmissao>").Append(emissao.ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture))
+                    .Append("</DataEmissao>")
                     .Append("<Servico><Valores><ValorServicos>100.00</ValorServicos>")
                     .Append("<ValorDeducoes>0.00</ValorDeducoes><IssRetido>2</IssRetido></Valores>")
                     .Append("<ItemListaServico>").Append(itemServico)

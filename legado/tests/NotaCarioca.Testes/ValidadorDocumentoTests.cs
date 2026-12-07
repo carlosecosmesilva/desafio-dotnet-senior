@@ -26,9 +26,26 @@ namespace NotaCarioca.Testes
         }
 
         [TestMethod]
+        public void CnpjAlfanumerico_ValidoComDigitosVerificadoresDaReceita()
+        {
+            Assert.IsTrue(ValidadorDocumento.ValidarCnpj("12ABC34501DE35"));
+            Assert.IsTrue(ValidadorDocumento.ValidarCpfOuCnpj("12.abc.345/01de-35"));
+        }
+
+        [TestMethod]
+        public void CnpjAlfanumerico_RejeitaDigitoVerificadorInvalidoECaractereNaoAscii()
+        {
+            Assert.IsFalse(ValidadorDocumento.ValidarCnpj("12ABC34501DE36"));
+            Assert.IsFalse(ValidadorDocumento.ValidarCnpj("12ABC34501DEA5"));
+            Assert.IsFalse(ValidadorDocumento.ValidarCnpj("12ÄBC34501DE35"));
+            Assert.IsFalse(ValidadorDocumento.ValidarCpfOuCnpj("12ABC34501DE35!"));
+        }
+
+        [TestMethod]
         public void Cpf_Valido()
         {
             Assert.IsTrue(ValidadorDocumento.ValidarCpf("52998224725"));
+            Assert.IsTrue(ValidadorDocumento.ValidarCpfOuCnpj("529.982.247-25"));
             Assert.IsFalse(ValidadorDocumento.ValidarCpf("52998224726"));
         }
 

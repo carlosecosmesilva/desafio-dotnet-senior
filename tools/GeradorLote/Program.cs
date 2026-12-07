@@ -53,9 +53,22 @@ namespace GeradorLote
             string[] tomadores = new string[40];
             for (int i = 0; i < tomadores.Length; i++)
             {
-                tomadores[i] = i % 4 == 3
-                    ? CpfComDv((100000000 + (i * 7654321L) % 899999999L).ToString(CultureInfo.InvariantCulture))
-                    : CnpjComDv((10000000 + (i * 1234567L) % 89999999L).ToString(CultureInfo.InvariantCulture) + "0001");
+                if (i % 4 == 3)
+                {
+                    tomadores[i] = CpfComDv(
+                        (100000000 + (i * 7654321L) % 899999999L).ToString(CultureInfo.InvariantCulture));
+                }
+                else if (i % 10 == 0)
+                {
+                    string raiz = "AB" +
+                        (100000 + (i * 123457L) % 899999L).ToString("D6", CultureInfo.InvariantCulture);
+                    tomadores[i] = CnpjComDv(raiz + "0001");
+                }
+                else
+                {
+                    tomadores[i] = CnpjComDv(
+                        (10000000 + (i * 1234567L) % 89999999L).ToString(CultureInfo.InvariantCulture) + "0001");
+                }
             }
 
             Random vr = new Random(12345);
