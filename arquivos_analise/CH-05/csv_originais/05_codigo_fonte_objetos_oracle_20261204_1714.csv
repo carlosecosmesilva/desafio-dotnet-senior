@@ -1,0 +1,316 @@
+"NAME","TYPE","LINE","TEXT"
+PKG_GUIA,PACKAGE,1,"PACKAGE PKG_GUIA AS
+"
+PKG_GUIA,PACKAGE,2,"    PROCEDURE recalcular_guia(p_prestador_id NUMBER, p_competencia DATE);
+"
+PKG_GUIA,PACKAGE,3,END PKG_GUIA;
+PKG_GUIA,PACKAGE BODY,1,"PACKAGE BODY PKG_GUIA AS
+"
+PKG_GUIA,PACKAGE BODY,2,"'
+"
+PKG_GUIA,PACKAGE BODY,3,"    PROCEDURE recalcular_guia(p_prestador_id NUMBER, p_competencia DATE) IS
+"
+PKG_GUIA,PACKAGE BODY,4,"        v_venc DATE := ADD_MONTHS(TRUNC(p_competencia, 'MM'), 1) + 9;
+"
+PKG_GUIA,PACKAGE BODY,5,"    BEGIN
+"
+PKG_GUIA,PACKAGE BODY,6,"        MERGE INTO GUIAS g
+"
+PKG_GUIA,PACKAGE BODY,7,"        USING (SELECT p_prestador_id AS PRESTADOR_ID,
+"
+PKG_GUIA,PACKAGE BODY,8,"                      p_competencia  AS COMPETENCIA,
+"
+PKG_GUIA,PACKAGE BODY,9,"                      NVL(SUM(n.VALOR_ISS), 0) AS VALOR
+"
+PKG_GUIA,PACKAGE BODY,10,"                 FROM NFSE n
+"
+PKG_GUIA,PACKAGE BODY,11,"                WHERE n.PRESTADOR_ID = p_prestador_id
+"
+PKG_GUIA,PACKAGE BODY,12,"                  AND n.COMPETENCIA  = p_competencia
+"
+PKG_GUIA,PACKAGE BODY,13,"                  AND n.SITUACAO     = 'N'
+"
+PKG_GUIA,PACKAGE BODY,14,"                  AND n.ISS_RETIDO   = 'N') s
+"
+PKG_GUIA,PACKAGE BODY,15,"           ON (g.PRESTADOR_ID = s.PRESTADOR_ID AND g.COMPETENCIA = s.COMPETENCIA)
+"
+PKG_GUIA,PACKAGE BODY,16,"         WHEN MATCHED THEN
+"
+PKG_GUIA,PACKAGE BODY,17,"              UPDATE SET g.VALOR_ISS = s.VALOR, g.DT_ATUALIZACAO = SYSDATE
+"
+PKG_GUIA,PACKAGE BODY,18,"               WHERE g.SITUACAO = 'A'
+"
+PKG_GUIA,PACKAGE BODY,19,"         WHEN NOT MATCHED THEN
+"
+PKG_GUIA,PACKAGE BODY,20,"              INSERT (ID, PRESTADOR_ID, COMPETENCIA, VALOR_ISS, SITUACAO, DT_VENCIMENTO, DT_ATUALIZACAO)
+"
+PKG_GUIA,PACKAGE BODY,21,"              VALUES (SEQ_GUIAS.NEXTVAL, s.PRESTADOR_ID, s.COMPETENCIA, s.VALOR, 'A', v_venc, SYSDATE);
+"
+PKG_GUIA,PACKAGE BODY,22,"    END recalcular_guia;
+"
+PKG_GUIA,PACKAGE BODY,23,"'
+"
+PKG_GUIA,PACKAGE BODY,24,END PKG_GUIA;
+PKG_NFSE,PACKAGE,1,"PACKAGE PKG_NFSE AS
+"
+PKG_NFSE,PACKAGE,2,"    PROCEDURE gerar_nfse(p_rps_id             NUMBER,
+"
+PKG_NFSE,PACKAGE,3,"                         p_prestador_id       NUMBER,
+"
+PKG_NFSE,PACKAGE,4,"                         p_competencia        DATE,
+"
+PKG_NFSE,PACKAGE,5,"                         p_item               VARCHAR2,
+"
+PKG_NFSE,PACKAGE,6,"                         p_discriminacao      VARCHAR2,
+"
+PKG_NFSE,PACKAGE,7,"                         p_valor_servicos     NUMBER,
+"
+PKG_NFSE,PACKAGE,8,"                         p_valor_deducoes     NUMBER,
+"
+PKG_NFSE,PACKAGE,9,"                         p_aliquota           NUMBER,
+"
+PKG_NFSE,PACKAGE,10,"                         p_valor_iss          NUMBER,
+"
+PKG_NFSE,PACKAGE,11,"                         p_iss_retido         VARCHAR2,
+"
+PKG_NFSE,PACKAGE,12,"                         p_tomador_doc        VARCHAR2,
+"
+PKG_NFSE,PACKAGE,13,"                         p_tomador_razao      VARCHAR2,
+"
+PKG_NFSE,PACKAGE,14,"                         o_nfse_id        OUT NUMBER,
+"
+PKG_NFSE,PACKAGE,15,"                         o_numero         OUT NUMBER,
+"
+PKG_NFSE,PACKAGE,16,"                         o_codigo_verificacao OUT VARCHAR2);
+"
+PKG_NFSE,PACKAGE,17,"'
+"
+PKG_NFSE,PACKAGE,18,"    PROCEDURE cancelar_nfse(p_prestador_id NUMBER,
+"
+PKG_NFSE,PACKAGE,19,"                            p_numero       NUMBER,
+"
+PKG_NFSE,PACKAGE,20,"                            p_motivo       VARCHAR2,
+"
+PKG_NFSE,PACKAGE,21,"                            o_codigo_erro  OUT VARCHAR2);
+"
+PKG_NFSE,PACKAGE,22,END PKG_NFSE;
+PKG_NFSE,PACKAGE BODY,1,"PACKAGE BODY PKG_NFSE AS
+"
+PKG_NFSE,PACKAGE BODY,2,"'
+"
+PKG_NFSE,PACKAGE BODY,3,"    PROCEDURE gerar_nfse(p_rps_id             NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,4,"                         p_prestador_id       NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,5,"                         p_competencia        DATE,
+"
+PKG_NFSE,PACKAGE BODY,6,"                         p_item               VARCHAR2,
+"
+PKG_NFSE,PACKAGE BODY,7,"                         p_discriminacao      VARCHAR2,
+"
+PKG_NFSE,PACKAGE BODY,8,"                         p_valor_servicos     NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,9,"                         p_valor_deducoes     NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,10,"                         p_aliquota           NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,11,"                         p_valor_iss          NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,12,"                         p_iss_retido         VARCHAR2,
+"
+PKG_NFSE,PACKAGE BODY,13,"                         p_tomador_doc        VARCHAR2,
+"
+PKG_NFSE,PACKAGE BODY,14,"                         p_tomador_razao      VARCHAR2,
+"
+PKG_NFSE,PACKAGE BODY,15,"                         o_nfse_id        OUT NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,16,"                         o_numero         OUT NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,17,"                         o_codigo_verificacao OUT VARCHAR2) IS
+"
+PKG_NFSE,PACKAGE BODY,18,"        v_numero       NUMBER;
+"
+PKG_NFSE,PACKAGE BODY,19,"        v_prestador_id CONTRIBUINTES.ID%TYPE;
+"
+PKG_NFSE,PACKAGE BODY,20,"    BEGIN
+"
+PKG_NFSE,PACKAGE BODY,21,"        -- Serializa a alocacao por prestador; o chamador controla a transacao.
+"
+PKG_NFSE,PACKAGE BODY,22,"        SELECT ID
+"
+PKG_NFSE,PACKAGE BODY,23,"          INTO v_prestador_id
+"
+PKG_NFSE,PACKAGE BODY,24,"          FROM CONTRIBUINTES
+"
+PKG_NFSE,PACKAGE BODY,25,"         WHERE ID = p_prestador_id
+"
+PKG_NFSE,PACKAGE BODY,26,"           FOR UPDATE;
+"
+PKG_NFSE,PACKAGE BODY,27,"'
+"
+PKG_NFSE,PACKAGE BODY,28,"        SELECT NVL(MAX(NUMERO), 0) + 1
+"
+PKG_NFSE,PACKAGE BODY,29,"          INTO v_numero
+"
+PKG_NFSE,PACKAGE BODY,30,"          FROM NFSE
+"
+PKG_NFSE,PACKAGE BODY,31,"         WHERE PRESTADOR_ID = v_prestador_id;
+"
+PKG_NFSE,PACKAGE BODY,32,"'
+"
+PKG_NFSE,PACKAGE BODY,33,"        o_nfse_id := SEQ_NFSE.NEXTVAL;
+"
+PKG_NFSE,PACKAGE BODY,34,"        o_numero := v_numero;
+"
+PKG_NFSE,PACKAGE BODY,35,"        o_codigo_verificacao := DBMS_RANDOM.STRING('X', 9);
+"
+PKG_NFSE,PACKAGE BODY,36,"'
+"
+PKG_NFSE,PACKAGE BODY,37,"        INSERT INTO NFSE (ID, PRESTADOR_ID, NUMERO, CODIGO_VERIFICACAO, DT_EMISSAO, COMPETENCIA, ITEM_SERVICO,
+"
+PKG_NFSE,PACKAGE BODY,38,"                          DISCRIMINACAO, VALOR_SERVICOS, VALOR_DEDUCOES, BASE_CALCULO, ALIQUOTA, VALOR_ISS,
+"
+PKG_NFSE,PACKAGE BODY,39,"                          ISS_RETIDO, TOMADOR_DOCUMENTO, TOMADOR_RAZAO, SITUACAO, RPS_ID)
+"
+PKG_NFSE,PACKAGE BODY,40,"        VALUES (o_nfse_id, v_prestador_id, o_numero, o_codigo_verificacao, SYSDATE, p_competencia, p_item,
+"
+PKG_NFSE,PACKAGE BODY,41,"                p_discriminacao, p_valor_servicos, p_valor_deducoes, p_valor_servicos - p_valor_deducoes,
+"
+PKG_NFSE,PACKAGE BODY,42,"                p_aliquota, p_valor_iss, p_iss_retido, p_tomador_doc, p_tomador_razao, 'N', p_rps_id);
+"
+PKG_NFSE,PACKAGE BODY,43,"'
+"
+PKG_NFSE,PACKAGE BODY,44,"        UPDATE RPS SET NFSE_ID = o_nfse_id WHERE ID = p_rps_id;
+"
+PKG_NFSE,PACKAGE BODY,45,"    END gerar_nfse;
+"
+PKG_NFSE,PACKAGE BODY,46,"'
+"
+PKG_NFSE,PACKAGE BODY,47,"    PROCEDURE cancelar_nfse(p_prestador_id NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,48,"                            p_numero       NUMBER,
+"
+PKG_NFSE,PACKAGE BODY,49,"                            p_motivo       VARCHAR2,
+"
+PKG_NFSE,PACKAGE BODY,50,"                            o_codigo_erro  OUT VARCHAR2) IS
+"
+PKG_NFSE,PACKAGE BODY,51,"        v_situacao    NFSE.SITUACAO%TYPE;
+"
+PKG_NFSE,PACKAGE BODY,52,"        v_competencia NFSE.COMPETENCIA%TYPE;
+"
+PKG_NFSE,PACKAGE BODY,53,"        v_paga        NUMBER;
+"
+PKG_NFSE,PACKAGE BODY,54,"    BEGIN
+"
+PKG_NFSE,PACKAGE BODY,55,"        o_codigo_erro := NULL;
+"
+PKG_NFSE,PACKAGE BODY,56,"'
+"
+PKG_NFSE,PACKAGE BODY,57,"        BEGIN
+"
+PKG_NFSE,PACKAGE BODY,58,"            SELECT SITUACAO, COMPETENCIA
+"
+PKG_NFSE,PACKAGE BODY,59,"              INTO v_situacao, v_competencia
+"
+PKG_NFSE,PACKAGE BODY,60,"              FROM NFSE
+"
+PKG_NFSE,PACKAGE BODY,61,"             WHERE PRESTADOR_ID = p_prestador_id
+"
+PKG_NFSE,PACKAGE BODY,62,"               AND NUMERO = p_numero;
+"
+PKG_NFSE,PACKAGE BODY,63,"        EXCEPTION
+"
+PKG_NFSE,PACKAGE BODY,64,"            WHEN NO_DATA_FOUND THEN
+"
+PKG_NFSE,PACKAGE BODY,65,"                o_codigo_erro := 'E050';
+"
+PKG_NFSE,PACKAGE BODY,66,"                RETURN;
+"
+PKG_NFSE,PACKAGE BODY,67,"        END;
+"
+PKG_NFSE,PACKAGE BODY,68,"'
+"
+PKG_NFSE,PACKAGE BODY,69,"        IF v_situacao = 'C' THEN
+"
+PKG_NFSE,PACKAGE BODY,70,"            RETURN;
+"
+PKG_NFSE,PACKAGE BODY,71,"        END IF;
+"
+PKG_NFSE,PACKAGE BODY,72,"'
+"
+PKG_NFSE,PACKAGE BODY,73,"        IF v_situacao = 'S' THEN
+"
+PKG_NFSE,PACKAGE BODY,74,"            o_codigo_erro := 'E051';
+"
+PKG_NFSE,PACKAGE BODY,75,"            RETURN;
+"
+PKG_NFSE,PACKAGE BODY,76,"        END IF;
+"
+PKG_NFSE,PACKAGE BODY,77,"'
+"
+PKG_NFSE,PACKAGE BODY,78,"        IF NOT (SYSDATE < ADD_MONTHS(v_competencia, 1) + 10) THEN
+"
+PKG_NFSE,PACKAGE BODY,79,"            o_codigo_erro := 'E052';
+"
+PKG_NFSE,PACKAGE BODY,80,"            RETURN;
+"
+PKG_NFSE,PACKAGE BODY,81,"        END IF;
+"
+PKG_NFSE,PACKAGE BODY,82,"'
+"
+PKG_NFSE,PACKAGE BODY,83,"        SELECT COUNT(*)
+"
+PKG_NFSE,PACKAGE BODY,84,"          INTO v_paga
+"
+PKG_NFSE,PACKAGE BODY,85,"          FROM GUIAS
+"
+PKG_NFSE,PACKAGE BODY,86,"         WHERE PRESTADOR_ID = p_prestador_id
+"
+PKG_NFSE,PACKAGE BODY,87,"           AND COMPETENCIA = v_competencia
+"
+PKG_NFSE,PACKAGE BODY,88,"           AND SITUACAO = 'P';
+"
+PKG_NFSE,PACKAGE BODY,89,"        IF v_paga > 0 THEN
+"
+PKG_NFSE,PACKAGE BODY,90,"            o_codigo_erro := 'E053';
+"
+PKG_NFSE,PACKAGE BODY,91,"            RETURN;
+"
+PKG_NFSE,PACKAGE BODY,92,"        END IF;
+"
+PKG_NFSE,PACKAGE BODY,93,"'
+"
+PKG_NFSE,PACKAGE BODY,94,"        UPDATE NFSE
+"
+PKG_NFSE,PACKAGE BODY,95,"           SET SITUACAO = 'C',
+"
+PKG_NFSE,PACKAGE BODY,96,"               DT_CANCELAMENTO = SYSDATE,
+"
+PKG_NFSE,PACKAGE BODY,97,"               MOTIVO_CANCELAMENTO = SUBSTR(p_motivo, 1, 255)
+"
+PKG_NFSE,PACKAGE BODY,98,"         WHERE PRESTADOR_ID = p_prestador_id
+"
+PKG_NFSE,PACKAGE BODY,99,"           AND NUMERO = p_numero;
+"
+PKG_NFSE,PACKAGE BODY,100,"    END cancelar_nfse;
+"
+PKG_NFSE,PACKAGE BODY,101,"'
+"
+PKG_NFSE,PACKAGE BODY,102,END PKG_NFSE;
+TRG_NFSE_SITUACAO_GUIA,TRIGGER,1,"TRIGGER TRG_NFSE_SITUACAO_GUIA
+"
+TRG_NFSE_SITUACAO_GUIA,TRIGGER,2,"AFTER UPDATE OF SITUACAO ON NFSE
+"
+TRG_NFSE_SITUACAO_GUIA,TRIGGER,3,"FOR EACH ROW
+"
+TRG_NFSE_SITUACAO_GUIA,TRIGGER,4,"DECLARE
+"
+TRG_NFSE_SITUACAO_GUIA,TRIGGER,5,"    PRAGMA AUTONOMOUS_TRANSACTION;
+"
+TRG_NFSE_SITUACAO_GUIA,TRIGGER,6,"BEGIN
+"
+TRG_NFSE_SITUACAO_GUIA,TRIGGER,7,"    PKG_GUIA.recalcular_guia(:NEW.PRESTADOR_ID, :NEW.COMPETENCIA);
+"
+TRG_NFSE_SITUACAO_GUIA,TRIGGER,8,"    COMMIT;
+"
+TRG_NFSE_SITUACAO_GUIA,TRIGGER,9,END;

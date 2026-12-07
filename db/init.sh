@@ -12,4 +12,6 @@ echo "[init] migrations/002_ch02_unicidade_chave_negocio_rps.sql"
 sqlplus -s -L "$CONN" @/opt/nfse/db/migrations/002_ch02_unicidade_chave_negocio_rps.sql
 echo "[init] migrations/003_ch02_serializar_numeracao_nfse.sql"
 sqlplus -s -L "$CONN" @/opt/nfse/db/migrations/003_ch02_serializar_numeracao_nfse.sql
+echo "[init] migrations/004_ch05_recalcular_guia_apos_alterar_nfse.sql"
+sqlplus -s -L "$CONN" @/opt/nfse/db/migrations/004_ch05_recalcular_guia_apos_alterar_nfse.sql
 echo "[init] concluido em $(( $(date +%s) - INICIO ))s"
